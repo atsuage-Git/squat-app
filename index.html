@@ -1,0 +1,185 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 13.0px Courier; -webkit-text-stroke: #000000; min-height: 16.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="ja"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;title&gt;スクワットカウンター&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>/* 見た目の設定 */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>body {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-family: sans-serif;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>text-align: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: #f0f8ff; /* 明るい背景色 */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>display: flex;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>flex-direction: column;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>justify-content: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>height: 100vh;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin: 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>h1 { margin-bottom: 10px; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>#count {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-size: 100px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-weight: bold;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: #333;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin: 20px 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>.controls {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>margin: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 10px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 6px rgba(0,0,0,0.1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>button {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-size: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>padding: 10px 30px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>background-color: #4CAF50;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>color: white;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border: none;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>border-radius: 5px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>cursor: pointer;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>button:active { background-color: #45a049; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>input {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>font-size: 20px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>width: 60px;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>text-align: center;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h1&gt;スクワット！&lt;/h1&gt;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="controls"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p&gt;目標回数: &lt;input type="number" id="targetCount" value="10"&gt;&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="count"&gt;0&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;p id="status"&gt;開始ボタンを押してね&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button id="startBtn" onclick="startApp()"&gt;計測スタート&lt;/button&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- 変数の設定 ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let count = 0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let isSquatting = false; // しゃがんでいる最中かどうか</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let audioContext = null; // 音を鳴らすための機能</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">        </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// センサーの感度（数値を小さくすると敏感になります）</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const THRESHOLD_DOWN = 8.0; // しゃがむ時の加速度(重力加速度9.8より下がる)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const THRESHOLD_UP = 11.0;<span class="Apple-converted-space">  </span>// 立つ時の加速度(重力加速度9.8より上がる)</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- アプリの開始処理 ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function startApp() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 音声機能の準備</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!audioContext) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>audioContext = new (window.AudioContext || window.webkitAudioContext)();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// iOS13以上向けのセンサー許可リクエスト</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (typeof DeviceMotionEvent.requestPermission === 'function') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>DeviceMotionEvent.requestPermission()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>.then(permissionState =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>if (permissionState === 'granted') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>window.addEventListener('devicemotion', handleMotion);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>document.getElementById('status').innerText = "スマホを持ってスクワット！";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>document.getElementById('startBtn').style.display = 'none'; // ボタンを隠す</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>})</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>.catch(console.error);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// Androidや古いiOS用</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>window.addEventListener('devicemotion', handleMotion);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('status').innerText = "スマホを持ってスクワット！";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('startBtn').style.display = 'none';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- センサー感知とカウントのロジック ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function handleMotion(event) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 重力加速度を含む加速度を取得 (y軸: 縦方向)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// スマホを縦に持っているか、ポケットに入れている想定</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const y = event.accelerationIncludingGravity.y;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const z = event.accelerationIncludingGravity.z;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 縦持ち(y) または 寝かせ持ち(z) のどちらかの大きい動き検知</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 簡易的に絶対値の大きい方を採用して判定します</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>let acc = Math.abs(y);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if(Math.abs(z) &gt; acc) acc = Math.abs(z);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// しゃがむ動作（重力が抜ける感覚）</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (acc &lt; THRESHOLD_DOWN &amp;&amp; !isSquatting) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>isSquatting = true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 立ち上がる動作（踏ん張る感覚）＋ しゃがんだ後であること</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (acc &gt; THRESHOLD_UP &amp;&amp; isSquatting) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>count++;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('count').innerText = count;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>isSquatting = false; // 状態リセット</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">                </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>checkTarget(); // 目標達成チェック</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- 目標達成チェック ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function checkTarget() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const target = document.getElementById('targetCount').value;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (count &gt;= target) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>playHappySound(); // ハッピーな音を鳴らす</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>document.getElementById('status').innerText = "目標達成！おめでとう！";</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// カウントを0に戻すならここで行う</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>// count = 0;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>// --- ハッピーな音を作成して鳴らす関数 ---</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function playHappySound() {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>if (!audioContext) return;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// ド・ミ・ソ・ド♪ の和音をアルペジオで鳴らす</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>playTone(523.25, 0.0, 0.1); // ド (C5)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>playTone(659.25, 0.1, 0.1); // ミ (E5)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>playTone(783.99, 0.2, 0.1); // ソ (G5)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>playTone(1046.50, 0.3, 0.4); // ド (C6) 高音</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>function playTone(freq, startTime, duration) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const osc = audioContext.createOscillator();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const gain = audioContext.createGain();</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>osc.type = 'sine'; // 優しいサイン波</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>osc.frequency.value = freq;</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>osc.connect(gain);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gain.connect(audioContext.destination);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const now = audioContext.currentTime;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>osc.start(now + startTime);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// 音の終わりをフェードアウトさせる</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gain.gain.setValueAtTime(0.5, now + startTime);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>gain.gain.exponentialRampToValueAtTime(0.01, now + startTime + duration);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">            </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>osc.stop(now + startTime + duration);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
