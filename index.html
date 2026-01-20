@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>スクワットカウンター</title>
+    
+    <link rel="apple-touch-icon" href="https://placehold.co/180x180/4CAF50/ffffff.png?text=GYM&font=roboto">
+    <link rel="icon" href="https://placehold.co/64x64/4CAF50/ffffff.png?text=GYM">
+
     <style>
         body {
             font-family: sans-serif;
@@ -14,6 +18,10 @@
             justify-content: center;
             height: 100vh;
             margin: 0;
+            /* スマホでの選択や長押しを無効化してアプリっぽくする */
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
         }
         h1 { margin-bottom: 10px; }
         #count {
@@ -31,14 +39,19 @@
         }
         button {
             font-size: 20px;
-            padding: 10px 30px;
+            padding: 15px 40px; /* ボタンを押しやすく少し大きくしました */
             background-color: #4CAF50;
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 30px; /* 角を丸くしてアプリっぽくしました */
             cursor: pointer;
+            box-shadow: 0 4px 0 #3e8e41; /* 立体感 */
         }
-        button:active { background-color: #45a049; }
+        button:active { 
+            background-color: #45a049; 
+            box-shadow: 0 2px 0 #3e8e41;
+            transform: translateY(2px);
+        }
         input {
             font-size: 20px;
             width: 60px;
@@ -60,10 +73,9 @@
         let isSquatting = false;
         let audioContext = null;
 
-        // --- ここを調整しました ---
-        // 数値を厳しく設定（ノイズでカウントされないように変更）
-        const THRESHOLD_DOWN = 6.0; // 重力がかなり抜けないと反応しない
-        const THRESHOLD_UP = 13.0;  // 強く踏ん張らないと反応しない
+        // 感度設定（前回の調整値を維持）
+        const THRESHOLD_DOWN = 6.0;
+        const THRESHOLD_UP = 13.0;
 
         function startApp() {
             if (!audioContext) {
