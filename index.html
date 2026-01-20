@@ -59,8 +59,11 @@
         let count = 0;
         let isSquatting = false;
         let audioContext = null;
-        const THRESHOLD_DOWN = 8.0;
-        const THRESHOLD_UP = 11.0;
+
+        // --- ここを調整しました ---
+        // 数値を厳しく設定（ノイズでカウントされないように変更）
+        const THRESHOLD_DOWN = 6.0; // 重力がかなり抜けないと反応しない
+        const THRESHOLD_UP = 13.0;  // 強く踏ん張らないと反応しない
 
         function startApp() {
             if (!audioContext) {
